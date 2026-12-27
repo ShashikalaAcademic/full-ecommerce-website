@@ -1,0 +1,24 @@
+<?php
+
+session_start();
+
+require "connection.php";
+
+if (isset($_SESSION["u"])) {
+
+    $id = $_GET["id"];
+    $mail = $_SESSION["u"]["email"];
+
+    $watchlistrs = Database::search("SELECT * FROM `watchlist` WHERE `product_id`='" . $id . "'
+    AND `user_email`='" . $mail . "'");
+
+    if ($watchlistrs->num_rows == 1) {
+         Database::iud("INSERT INTO `watchlist` WHERE `id`='" . $watchlistrs["id"] . "'");
+         echo "success2";
+    } else {
+        Database::iud("INSERT INTO `watchlist`(`product_id`,`user_email`) VALUE ('" . $id . "','" . $mail . "')");
+        echo "success";
+    }
+} else {
+    echo "you have to sign in first.";
+}
