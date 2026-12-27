@@ -13,9 +13,8 @@ The website includes database connectivity to store and manage product, customer
 - Bootstrap
 - JavaScript
 - Database Connectivity
-- Backend Technology: [Add your backend technology]
-- Database: [Add your database name]
-
+- Backend Technology: php
+- Database: heidiSQL
 ## Main Features
 
 - Responsive User Interface
